@@ -1,6 +1,6 @@
 # AI Research Assistant
 
-**🔗 Live demo:** _coming soon_
+**🔗 Live demo:** https://geetichahal-researchagent-app-oy8l7o.streamlit.app
 
 An AI agent that researches a topic on its own: it decides which tools to use (Wikipedia search, Wikipedia articles, arXiv research papers, web pages), reads the results, decides what to look up next, and writes a structured report in which every claim cites a source it actually read.
 
