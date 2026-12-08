@@ -6,7 +6,7 @@ An AI agent that researches a topic on its own: it decides which tools to use (W
 
 1. **Tools** – `wikipedia_search`, `wikipedia_page` and `arxiv_search`, using free public APIs. Every result is a `Source` (title, URL, text), so claims can be traced back to where they came from
 2. **Agent loop** – Gemini function calling: the model chooses a tool and its arguments, sees the result, and repeats until it has enough information (with a step limit)
-3. **Cited report** – a structured summary where citations are checked against the sources the agent actually retrieved
+3. **Cited report** – Gemini writes the report as JSON in a fixed schema (summary, findings with source IDs, open questions, limitations); every citation is then checked automatically
 4. **Safety** – a web-page reader that can't be pointed at private networks, and prompt-injection defences (retrieved text is treated as data, not instructions)
 5. **UI** – Streamlit app that shows the agent's steps live
 6. **Evaluation** – questions with known answers, citation accuracy, and steps used
@@ -38,6 +38,23 @@ Safeguards:
 
 The agent split the question in two, noticed one search returned off-topic results, changed its search, and stopped once it had enough. The answer cites [S1]–[S3] for each claim.
 
+## Citation checks
+
+The report is written with Gemini's **structured output** (`src/report.py`): the response must follow a JSON schema in which every finding carries a list of source IDs. Code can therefore check each claim instead of parsing free text:
+
+| Check | Catches |
+|---|---|
+| Citation exists | IDs the agent never retrieved (a made-up `[S9]`) are removed and the finding is flagged |
+| Finding has a citation | Claims left with no valid source |
+| **Numbers appear in the cited sources** | A claim says "97% accuracy" but its cited source says 93%, or the right number is cited to the wrong source |
+| Key-word overlap | Claims that share few key words with the sources they cite (weak support) |
+
+Flagged findings are shown with a ⚠️ warning. Citations are renumbered `[1]`, `[2]`... in order of first use, with a reference list.
+
+In a live run on *"How do vision transformers work, and how do they compare with CNNs?"*, all 6 findings passed, and spot checks confirmed the figures (93%, 99%) are in the cited paper. Changing one figure to 97%, or citing the right figure to the wrong source, was flagged.
+
+**Limits:** these are fast heuristics, not proof. A claim can reuse a source's words and numbers and still misstate it. A stronger, model-based check is part of the evaluation step.
+
 ## Tools
 
 | Tool | API | Returns |
@@ -61,10 +78,10 @@ pip install -r requirements.txt
 cp .env.example .env   # then add your Gemini API key
 ```
 
-Ask the agent a research question:
+Research a question (agent + cited report):
 
 ```bash
-python -m src.agent "What is retrieval-augmented generation and why is it useful?"
+python -m src.research "How do vision transformers compare with CNNs?"
 ```
 
 Try the tools on their own:
