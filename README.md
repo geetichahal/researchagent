@@ -8,7 +8,7 @@ An AI agent that researches a topic on its own: it decides which tools to use (W
 2. **Agent loop** – Gemini function calling: the model chooses a tool and its arguments, sees the result, and repeats until it has enough information (with a step limit)
 3. **Cited report** – Gemini writes the report as JSON in a fixed schema (summary, findings with source IDs, open questions, limitations); every citation is then checked automatically
 4. **Safety** – a web-page reader that can't be pointed at private networks, and prompt-injection defences (retrieved text is treated as data, not instructions)
-5. **UI** – Streamlit app that shows the agent's steps live
+5. **UI** – Streamlit app: watch the agent's steps live, then read the cited report (with ⚠️ on flagged findings), browse source cards (with injection warnings) and the full step trace, and download the report as Markdown
 6. **Evaluation** – questions with known answers, citation accuracy, and steps used
 
 ## The agent loop
@@ -115,7 +115,13 @@ pip install -r requirements.txt
 cp .env.example .env   # then add your Gemini API key
 ```
 
-Research a question (agent + cited report):
+Start the app:
+
+```bash
+streamlit run app.py
+```
+
+Research a question from the terminal (agent + cited report):
 
 ```bash
 python -m src.research "How do vision transformers compare with CNNs?"
