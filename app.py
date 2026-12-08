@@ -22,7 +22,7 @@ from src.report import citation_order, to_markdown, write_report
 st.set_page_config(page_title="ResearchAgent", page_icon="📜", layout="wide", initial_sidebar_state="collapsed")
 
 MAX_RESEARCH_PER_SESSION = 8   # each research uses ~5-12 API calls on a shared free-tier key
-GITHUB_URL = "https://github.com/geetichahal/research-assistant"
+GITHUB_URL = "https://github.com/geetichahal/researchagent"
 STEP_TEXT = {"wikipedia_search": "Searched Wikipedia", "wikipedia_page": "Read article",
              "arxiv_search": "Searched arXiv", "read_webpage": "Read web page"}
 KIND_TEXT = {"wikipedia": "Wikipedia", "arxiv": "arXiv", "web": "Web"}
