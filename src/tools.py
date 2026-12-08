@@ -16,7 +16,7 @@ import html
 import re
 import time
 import xml.etree.ElementTree as ET
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import requests
 
@@ -39,11 +39,12 @@ class ToolError(RuntimeError):
 
 @dataclass
 class Source:
-    kind: str     # "wikipedia" or "arxiv"
+    kind: str     # "wikipedia", "arxiv" or "web"
     title: str
     url: str
     text: str     # article text or paper abstract
     meta: str = ""  # e.g. authors and date for papers
+    warnings: list[str] = field(default_factory=list)  # e.g. suspected prompt injection
 
 
 def _get(url: str, params: dict) -> requests.Response:

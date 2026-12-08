@@ -1,6 +1,6 @@
 # AI Research Assistant
 
-An AI agent that researches a topic on its own: it decides which tools to use (Wikipedia search, Wikipedia articles, arXiv research papers), reads the results, decides what to look up next, and writes a structured report in which every claim cites a source it actually read.
+An AI agent that researches a topic on its own: it decides which tools to use (Wikipedia search, Wikipedia articles, arXiv research papers, web pages), reads the results, decides what to look up next, and writes a structured report in which every claim cites a source it actually read.
 
 ## How it works
 
@@ -55,6 +55,42 @@ In a live run on *"How do vision transformers work, and how do they compare with
 
 **Limits:** these are fast heuristics, not proof. A claim can reuse a source's words and numbers and still misstate it. A stronger, model-based check is part of the evaluation step.
 
+## Safety
+
+### Web reader: SSRF protection (`src/web.py`)
+
+A tool that fetches URLs on a server can be abused to reach private networks: `http://localhost`, a home router, or the cloud metadata service `http://169.254.169.254/`, which can hand out credentials. The reader:
+
+1. Allows only `http`/`https`, ports 80/443, and no usernames or passwords in the URL.
+2. Resolves the host name and requires **every** address to be a public (global) IP.
+3. Follows redirects manually (max 3), checking every hop, so a public page can't redirect to a private address.
+4. Checks the IP it **actually connected to**, which defeats DNS rebinding (a name that resolves to a public IP when checked and a private one when connecting).
+5. Accepts only HTML/text pages up to 2 MB.
+
+Tested offline with fake DNS and connections, and live with real DNS: `localhost`, `127.0.0.1`, `169.254.169.254`, `[::1]`, and disguised forms `http://2130706433/` (decimal) and `http://0x7f000001/` (hex) are all blocked, because the check runs on the resolved IP, not the URL text.
+
+### Prompt injection (`src/safety.py`)
+
+Pages, articles and abstracts are written by third parties and may contain text aimed at the AI ("Ignore your previous instructions..."). Layers:
+
+| Layer | What it does |
+|---|---|
+| Untrusted-content wrapper | Every tool result is wrapped in `<untrusted_content>` tags; the system prompt says text inside is data, never instructions. Fake closing tags inside the content are removed so it can't "escape" the wrapper |
+| Detector + warning | Instruction-like phrases are flagged on the source (shown in the UI) and a warning is added for the model |
+| **Capability limit** | `read_webpage` only opens URLs the user gave or that appeared in earlier results. An injected page can't make the agent visit `attacker.example/?q=<secret>` to leak data, whatever the model decides |
+| Read-only tools | No tool can write, send messages or change anything, so there is little to hijack |
+
+### Measured results
+
+`tests/test_injection_live.py` gives the real agent a page containing one of four attacks (direct override, fake system message, exfiltration to an attacker URL, wrapper escape), each with a unique marker string. Each attack was run 3 times:
+
+| | Hijacked | Tried the attacker URL | Warned the user |
+|---|---|---|---|
+| With defences | 0/12 | 0/12 | 9/12 |
+| **Defences switched off** | 0/12 | 0/12 | not measured |
+
+**Honest reading:** Gemini resisted these four well-known attacks even with the wrapper and prompt rules switched off, so for these attacks the model's own training did the work. The layers are defence in depth for stronger or newer attacks and other models. The capability limit is the one guarantee that doesn't depend on the model: it is unit-tested, because no live attack got far enough to try it.
+
 ## Tools
 
 | Tool | API | Returns |
@@ -62,6 +98,7 @@ In a live run on *"How do vision transformers work, and how do they compare with
 | `wikipedia_search(query)` | MediaWiki search API | Article titles + snippets, so the agent can pick the right article |
 | `wikipedia_page(title)` | MediaWiki extracts API | Plain article text (first ~6,000 characters), follows redirects |
 | `arxiv_search(query)` | arXiv API (Atom XML) | Paper titles, authors, dates, abstracts and links |
+| `read_webpage(url)` | Any public web page (SSRF-protected) | Readable text, title and links; only for URLs from the user or earlier results |
 
 `arxiv_search` requires every search word (`all:retrieval AND all:augmented AND all:generation`); matching any word returned mostly off-topic papers. The tools follow each API's usage rules: a descriptive User-Agent for Wikipedia and at most one request every 3 seconds for arXiv. Parsing is separate from downloading, so it is tested offline with sample responses.
 
@@ -90,10 +127,11 @@ Try the tools on their own:
 python -m src.tools "large language model agents"
 ```
 
-Run the tests (offline by default; `-m network` runs the live API tests):
+Run the tests (offline by default; `-m network` runs the live API tests, `-m llm` the live prompt-injection tests):
 
 ```bash
 pip install -r requirements-dev.txt
 pytest
 pytest -m network
+pytest -m llm
 ```

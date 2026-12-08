@@ -110,7 +110,7 @@ def test_registry_reuses_ids_for_the_same_source():
 def test_execute_tool_formats_and_registers():
     reg = SourceRegistry()
     text, summary = execute_tool("arxiv_search", {"query": "attention"}, reg, FAKE_TOOLS)
-    assert text.startswith("[S1] Attention Is All You Need - Ashish Vaswani (2017-06-12)")
+    assert "<untrusted_content" in text and "[S1] Attention Is All You Need - Ashish Vaswani (2017-06-12)" in text
     text, _ = execute_tool("wikipedia_search", {"query": "llm"}, reg, FAKE_TOOLS)
     assert "not citable" in text and len(reg.by_id) == 1  # search snippets get no ID
 
