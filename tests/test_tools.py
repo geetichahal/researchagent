@@ -114,5 +114,40 @@ def test_arxiv_query_requires_every_word():
     from src.tools import build_arxiv_query
     assert build_arxiv_query("retrieval augmented generation") == "all:retrieval AND all:augmented AND all:generation"
     assert build_arxiv_query("retrieval-augmented (RAG)!") == "all:retrieval AND all:augmented AND all:RAG"
+    assert build_arxiv_query("attention is all you need") == "all:attention AND all:need"  # common words dropped
+    assert build_arxiv_query("what is it") == "all:what AND all:is AND all:it"  # all common: keep them
     with pytest.raises(ToolError):
         build_arxiv_query("???")
+
+
+class _FakeResp:
+    def __init__(self, status, headers=None):
+        self.status_code, self.headers = status, headers or {}
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            import requests
+            raise requests.HTTPError(f"{self.status_code}")
+
+
+def test_rate_limited_requests_are_retried(monkeypatch):
+    replies = [_FakeResp(429, {"Retry-After": "0"}), _FakeResp(429), _FakeResp(200)]
+    monkeypatch.setattr(tools._session, "get", lambda *a, **k: replies.pop(0))
+    monkeypatch.setattr(tools.time, "sleep", lambda s: None)
+    assert tools._get("https://api.test/x", {}).status_code == 200 and not replies
+
+
+def test_gives_up_after_repeated_rate_limits(monkeypatch):
+    monkeypatch.setattr(tools._session, "get", lambda *a, **k: _FakeResp(429))
+    monkeypatch.setattr(tools.time, "sleep", lambda s: None)
+    with pytest.raises(ToolError):
+        tools._get("https://api.test/y", {})
+
+
+def test_requests_to_same_api_are_spaced_out(monkeypatch):
+    slept = []
+    monkeypatch.setattr(tools._session, "get", lambda *a, **k: _FakeResp(200))
+    monkeypatch.setattr(tools.time, "sleep", slept.append)
+    tools._get("https://api.test/z", {}, min_interval=1.0)
+    tools._get("https://api.test/z", {}, min_interval=1.0)
+    assert slept and slept[-1] > 0.9  # second call waited

@@ -30,7 +30,6 @@ ARXIV_MIN_INTERVAL = 3.0  # arXiv asks for at most one request every 3 seconds
 
 _session = requests.Session()
 _session.headers["User-Agent"] = USER_AGENT
-_last_arxiv_call = 0.0
 
 
 class ToolError(RuntimeError):
@@ -47,13 +46,32 @@ class Source:
     warnings: list[str] = field(default_factory=list)  # e.g. suspected prompt injection
 
 
-def _get(url: str, params: dict) -> requests.Response:
-    try:
-        response = _session.get(url, params=params, timeout=TIMEOUT)
-        response.raise_for_status()
+WIKI_MIN_INTERVAL = 0.5   # be polite to Wikipedia: at most ~2 requests per second
+RATE_LIMIT_RETRIES = 3
+_last_call: dict[str, float] = {}
+
+
+def _get(url: str, params: dict, min_interval: float = WIKI_MIN_INTERVAL) -> requests.Response:
+    """GET with a minimum gap between calls to the same API, and retries when rate-limited (HTTP 429)."""
+    for attempt in range(RATE_LIMIT_RETRIES + 1):
+        wait = min_interval - (time.monotonic() - _last_call.get(url, 0.0))
+        if wait > 0:
+            time.sleep(wait)
+        _last_call[url] = time.monotonic()
+        try:
+            response = _session.get(url, params=params, timeout=TIMEOUT)
+        except requests.RequestException as e:
+            raise ToolError(f"Request to {url} failed: {e}") from e
+        if response.status_code == 429 and attempt < RATE_LIMIT_RETRIES:
+            retry_after = response.headers.get("Retry-After", "")
+            time.sleep(min(int(retry_after), 30) if retry_after.isdigit() else 2 * (attempt + 1))
+            continue
+        try:
+            response.raise_for_status()
+        except requests.RequestException as e:
+            raise ToolError(f"Request to {url} failed: {e}") from e
         return response
-    except requests.RequestException as e:
-        raise ToolError(f"Request to {url} failed: {e}") from e
+    raise ToolError(f"Request to {url} failed: rate limited")  # not reached
 
 
 def _clean(text: str) -> str:
@@ -118,6 +136,11 @@ def parse_arxiv(xml_text: str) -> list[Source]:
     return papers
 
 
+ARXIV_STOPWORDS = set("""a an the and or of in on for to with by from at as is are was were be been it its this
+that these those what which who how why when where do does did can could should would will you your we our
+all any some not no into about using use""".split())
+
+
 def build_arxiv_query(query: str) -> str:
     """Require EVERY word: 'all:a all:b' would match papers with ANY of the words.
 
@@ -126,18 +149,15 @@ def build_arxiv_query(query: str) -> str:
     words = re.findall(r"[A-Za-z0-9]+", query)
     if not words:
         raise ToolError("The arXiv search needs at least one word.")
-    return " AND ".join(f"all:{w}" for w in words[:8])
+    # Common words like "is" or "you" aren't indexed, so requiring them matches nothing.
+    keep = [w for w in words if w.lower() not in ARXIV_STOPWORDS] or words
+    return " AND ".join(f"all:{w}" for w in keep[:8])
 
 
 def arxiv_search(query: str, limit: int = 5) -> list[Source]:
     """Search arXiv for research papers. Returns titles, authors, dates and abstracts."""
-    global _last_arxiv_call
-    wait = ARXIV_MIN_INTERVAL - (time.monotonic() - _last_arxiv_call)
-    if wait > 0:
-        time.sleep(wait)
-    _last_arxiv_call = time.monotonic()
     response = _get(ARXIV_API, {"search_query": build_arxiv_query(query), "max_results": limit,
-                                "sortBy": "relevance"})
+                                "sortBy": "relevance"}, min_interval=ARXIV_MIN_INTERVAL)
     return parse_arxiv(response.text)
 
 

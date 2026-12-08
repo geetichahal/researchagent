@@ -1,0 +1,807 @@
+{
+  "summary": {
+    "questions": 12,
+    "fact_recall": 100.0,
+    "questions_all_facts": 12,
+    "findings": 54,
+    "supported": 100.0,
+    "partial": 0.0,
+    "unsupported": 0.0,
+    "heuristic_flagged_not_supported": 0,
+    "not_supported": 0,
+    "heuristic_false_alarms": 0,
+    "avg_steps": 2.3,
+    "avg_sources": 2.6,
+    "avg_seconds": 34.9,
+    "opened_page": 10,
+    "arxiv_when_needed": "2/2",
+    "step_limit_hits": 0
+  },
+  "rows": [
+    {
+      "id": 1,
+      "q": "Who proposed the Transformer architecture, in which paper, and when?",
+      "seconds": 41.4,
+      "facts_required": [
+        "2017",
+        "Attention Is All You Need"
+      ],
+      "facts_found": [
+        "2017",
+        "Attention Is All You Need"
+      ],
+      "steps": 3,
+      "tools": [
+        "arxiv_search",
+        "wikipedia_search",
+        "wikipedia_page"
+      ],
+      "stopped": "answered",
+      "sources": 6,
+      "opened_page": true,
+      "used_arxiv": true,
+      "needs_arxiv": false,
+      "findings": [
+        {
+          "text": "The Transformer architecture was introduced in the 2017 research paper titled \"Attention Is All You Need\".",
+          "citations": [
+            "S6"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S6 explicitly states that 'Attention Is All You Need' is a 2017 research paper that introduced the transformer architecture."
+        },
+        {
+          "text": "The paper was authored by eight scientists and engineers working at Google: Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan Gomez, Łukasz Kaiser, and Illia Polosukhin.",
+          "citations": [
+            "S6"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S6 explicitly lists the eight scientists and engineers working at Google who authored the paper."
+        },
+        {
+          "text": "All eight authors were equal contributors to the paper, and their listed order was randomized.",
+          "citations": [
+            "S6"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S6 states that all eight authors were equal contributors and that their listed order was randomized according to the paper itself."
+        },
+        {
+          "text": "The transformer was built based on the attention mechanism proposed in 2014 by Bahdanau et al.",
+          "citations": [
+            "S6"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S6 states that the transformer was based on the attention mechanism proposed in 2014 by Bahdanau et al."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "q": "What is AlphaFold, who developed it, and how was it evaluated?",
+      "seconds": 32.1,
+      "facts_required": [
+        "DeepMind",
+        "CASP"
+      ],
+      "facts_found": [
+        "DeepMind",
+        "CASP"
+      ],
+      "steps": 2,
+      "tools": [
+        "wikipedia_search",
+        "wikipedia_page"
+      ],
+      "stopped": "answered",
+      "sources": 1,
+      "opened_page": true,
+      "used_arxiv": false,
+      "needs_arxiv": false,
+      "findings": [
+        {
+          "text": "AlphaFold is an artificial intelligence program developed by DeepMind, a subsidiary of Alphabet, designed to perform predictions of protein structure using deep learning techniques.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 explicitly states that AlphaFold is an AI program developed by DeepMind, a subsidiary of Alphabet, for predicting protein structure, and that it is designed using deep learning techniques."
+        },
+        {
+          "text": "AlphaFold 1 (2018) placed first in the overall rankings of the 13th Critical Assessment of Structure Prediction (CASP) in December 2018, succeeding particularly on targets rated as most difficult.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 states that AlphaFold 1 placed first in the overall rankings of the 13th CASP in December 2018 and was particularly successful at predicting the most accurate structures for targets rated as most difficult."
+        },
+        {
+          "text": "AlphaFold 2 (2020) repeated this first-place ranking in the CASP14 competition in November 2020, achieving a level of accuracy much higher than any other entry.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 states that AlphaFold 2 repeated this placement in the CASP14 competition in November 2020 and achieved a level of accuracy much higher than any other entry."
+        },
+        {
+          "text": "AlphaFold 2 was evaluated using CASP's global distance test (GDT), where it scored above 90 for approximately two-thirds of the proteins.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 states that AlphaFold 2 scored above 90 on CASP's global distance test (GDT) for approximately two-thirds of the proteins."
+        },
+        {
+          "text": "AlphaFold 3 was announced on 8 May 2024 and shows a minimum 50% improvement in accuracy for protein interactions with other molecules compared to existing methods.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 states that AlphaFold 3 was announced on 8 May 2024 and shows a minimum 50% improvement in accuracy for protein interactions with other molecules compared to existing methods."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "q": "Who created the BERT language model and when was it introduced?",
+      "seconds": 42.9,
+      "facts_required": [
+        "Google",
+        "2018"
+      ],
+      "facts_found": [
+        "Google",
+        "2018"
+      ],
+      "steps": 4,
+      "tools": [
+        "wikipedia_search",
+        "wikipedia_search",
+        "wikipedia_page",
+        "arxiv_search"
+      ],
+      "stopped": "answered",
+      "sources": 6,
+      "opened_page": true,
+      "used_arxiv": true,
+      "needs_arxiv": false,
+      "findings": [
+        {
+          "text": "The BERT language model was introduced in October 2018 by researchers at Google.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 explicitly states that BERT is a language model introduced in October 2018 by researchers at Google."
+        },
+        {
+          "text": "BERT stands for Bidirectional Encoder Representations from Transformers and was introduced by authors including Jacob Devlin, Ming-Wei Chang, and Kenton Lee on October 11, 2018.",
+          "citations": [
+            "S2"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S2 states the full name of BERT, mentions the authors Jacob Devlin, Ming-Wei Chang, Kenton Lee et al., and includes the date October 11, 2018."
+        },
+        {
+          "text": "BERT uses an encoder-only transformer architecture to represent text as a sequence of vectors using self-supervised learning.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 explicitly states that it learns to represent text as a sequence of vectors using self-supervised learning and uses the encoder-only transformer architecture."
+        },
+        {
+          "text": "Unlike recent language representation models prior to its release, BERT pre-trains deep bidirectional representations by jointly conditioning on both left and right context in all layers.",
+          "citations": [
+            "S2"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S2 explicitly states that unlike recent language models, BERT is designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers."
+        },
+        {
+          "text": "BERT was originally implemented in the English language in two model sizes, BERTBASE (110 million parameters) and BERTLARGE (340 million parameters).",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 states that BERT was originally implemented in the English language at two model sizes: BERTBASE (110 million parameters) and BERTLARGE (340 million parameters)."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "q": "What was AlexNet and why was it important for deep learning?",
+      "seconds": 41.5,
+      "facts_required": [
+        "2012",
+        "ImageNet"
+      ],
+      "facts_found": [
+        "2012",
+        "ImageNet"
+      ],
+      "steps": 3,
+      "tools": [
+        "wikipedia_search",
+        "wikipedia_search",
+        "wikipedia_page"
+      ],
+      "stopped": "answered",
+      "sources": 1,
+      "opened_page": true,
+      "used_arxiv": false,
+      "needs_arxiv": false,
+      "findings": [
+        {
+          "text": "AlexNet is a convolutional neural network architecture developed for image classification tasks by Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton at the University of Toronto in 2012.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 explicitly states that AlexNet is a convolutional neural network architecture for image classification developed in 2012 by Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton at the University of Toronto."
+        },
+        {
+          "text": "The model contains 60 million parameters and 650,000 neurons, featuring eight layers consisting of five convolutional layers followed by three fully connected layers.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 confirms the model contains 60 million parameters, 650,000 neurons, and eight layers where the first five are convolutional layers (some followed by max-pooling) and the last three are fully connected layers."
+        },
+        {
+          "text": "AlexNet won the ImageNet Large Scale Visual Recognition Challenge submitted on September 30, 2012, achieving a top-5 error rate of 15.3% which was more than 10.8% points better than the runner-up.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 states it was submitted on September 30, 2012, achieved a top-5 error rate of 15.3% to win the contest, and performed more than 10.8% points better than the runner-up."
+        },
+        {
+          "text": "The original paper's primary result demonstrated that the depth of the model was essential for high performance, and making this computationally expensive training feasible required the use of graphics processing units (GPUs).",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 states the original paper's primary result was that depth was essential for high performance, which was computationally expensive but made feasible by using GPUs during training."
+        },
+        {
+          "text": "The architecture influenced a large number of subsequent works in deep learning, particularly in applying neural networks to computer vision.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 states the architecture influenced a large number of subsequent works in deep learning, especially in applying neural networks to computer vision."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "q": "How large is GPT-3 in terms of parameters?",
+      "seconds": 12.2,
+      "facts_required": [
+        "175 billion"
+      ],
+      "facts_found": [
+        "175 billion"
+      ],
+      "steps": 2,
+      "tools": [
+        "wikipedia_search",
+        "wikipedia_page"
+      ],
+      "stopped": "answered",
+      "sources": 1,
+      "opened_page": true,
+      "used_arxiv": false,
+      "needs_arxiv": false,
+      "findings": [
+        {
+          "text": "GPT-3 has 175 billion parameters.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 explicitly states that GPT-3 has 175 billion parameters."
+        },
+        {
+          "text": "Each of GPT-3's parameters has 16-bit precision and occupies 2 bytes of storage, requiring 350GB of storage in total.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 explicitly states that GPT-3's parameters each have 16-bit precision, occupy 2 bytes, and require 350GB of storage in total."
+        },
+        {
+          "text": "At the time of its release, GPT-3 was the largest non-sparse language model.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 states that GPT-3 was made the largest non-sparse language model at that time."
+        },
+        {
+          "text": "GPT-3's capacity is ten times larger than Microsoft's Turing NLG, which was the next largest NLP model known at the time with 17 billion parameters.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 states that GPT-3's capacity is ten times larger than Microsoft's Turing NLG, which was the next largest NLP model known at the time and had 17 billion parameters."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "q": "What is the Turing test and when was it proposed?",
+      "seconds": 27.2,
+      "facts_required": [
+        "1950",
+        "Turing"
+      ],
+      "facts_found": [
+        "1950",
+        "Turing"
+      ],
+      "steps": 2,
+      "tools": [
+        "wikipedia_search",
+        "wikipedia_page"
+      ],
+      "stopped": "answered",
+      "sources": 1,
+      "opened_page": true,
+      "used_arxiv": false,
+      "needs_arxiv": false,
+      "findings": [
+        {
+          "text": "The Turing test was designed by Alan Turing to assess whether a machine can exhibit intelligent behaviour equivalent to that of a human through imitating interactive dialogue.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "The source states that the Turing test was designed by Alan Turing to assess a machine's ability to exhibit intelligent behaviour equivalent to that of a human by imitating interactive dialogue."
+        },
+        {
+          "text": "The test was introduced as the imitation game by Turing in his 1950 paper titled \"Computing Machinery and Intelligence\".",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "The source states the test was introduced as the imitation game by Turing in his 1950 paper 'Computing Machinery and Intelligence'."
+        },
+        {
+          "text": "In the modern version of the test, a human evaluator judges a text transcript of a natural-language conversation between a human and a machine and tries to identify the machine.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "The source states that in the modern version, a human evaluator judges a text transcript of a natural-language conversation between a human and a machine and tries to identify the machine."
+        },
+        {
+          "text": "A machine passes the Turing test if the evaluator cannot reliably tell the machine and the human apart.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "The source states that the machine passes if the evaluator cannot reliably tell them apart."
+        },
+        {
+          "text": "Alan Turing proposed the test while working at the University of Manchester, opening his paper with the question, \"Can machines think?\" and replacing it with the question of whether digital computers could do well in the imitation game.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "The source confirms Turing introduced the test while working at the University of Manchester, opened his paper with 'I propose to consider the question, 'Can machines think?'.' and replaced it with 'Are there imaginable digital computers which would do well in the imitation game?'."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "q": "What are residual neural networks (ResNets) and when were they introduced?",
+      "seconds": 46.6,
+      "facts_required": [
+        "2015"
+      ],
+      "facts_found": [
+        "2015"
+      ],
+      "steps": 3,
+      "tools": [
+        "wikipedia_search",
+        "wikipedia_page",
+        "arxiv_search"
+      ],
+      "stopped": "answered",
+      "sources": 2,
+      "opened_page": true,
+      "used_arxiv": true,
+      "needs_arxiv": false,
+      "findings": [
+        {
+          "text": "A residual neural network (ResNet) is a deep learning architecture where the layers learn residual functions with reference to the layer inputs.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 explicitly states that a residual neural network is a deep learning architecture in which the layers learn residual functions with reference to the layer inputs."
+        },
+        {
+          "text": "ResNets were developed in 2015 for image recognition and won the ImageNet Large Scale Visual Recognition Challenge (ILSVRC) of that year.",
+          "citations": [
+            "S1",
+            "S2"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Sources S1 and S2 both state that ResNets were developed in 2015 for image recognition and won the ILSVRC of that year."
+        },
+        {
+          "text": "The architecture uses a residual connection motif of x to f(x) plus x, implemented via a skip connection that performs an identity mapping.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 states that the residual connection refers to the specific architectural motif of x mapping to f(x) + x, implemented via a skip connection that performs an identity mapping."
+        },
+        {
+          "text": "Residual connections stabilize the training and convergence of deep neural networks with hundreds of layers.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 explicitly states that residual connections stabilize the training and convergence of deep neural networks with hundreds of layers."
+        },
+        {
+          "text": "Evaluated residual nets with a depth of up to 152 layers were evaluated on the ImageNet dataset, making them 8x deeper than VGG nets while maintaining lower complexity.",
+          "citations": [
+            "S2"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S2 states: 'On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers---8x deeper than VGG nets but still having lower complexity.'"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "q": "Who received the Nobel Prize for developing CRISPR gene editing, and in what year?",
+      "seconds": 83.3,
+      "facts_required": [
+        "Doudna",
+        "Charpentier",
+        "2020"
+      ],
+      "facts_found": [
+        "Doudna",
+        "Charpentier",
+        "2020"
+      ],
+      "steps": 3,
+      "tools": [
+        "wikipedia_search",
+        "wikipedia_page",
+        "wikipedia_search"
+      ],
+      "stopped": "answered",
+      "sources": 1,
+      "opened_page": true,
+      "used_arxiv": false,
+      "needs_arxiv": false,
+      "findings": [
+        {
+          "text": "Jennifer Doudna received the 2020 Nobel Prize in Chemistry, along with Emmanuelle Charpentier, for the development of a method for genome editing.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 states that Jennifer Doudna received the 2020 Nobel Prize in Chemistry with Emmanuelle Charpentier for the development of a method for genome editing."
+        },
+        {
+          "text": "In 2012, Jennifer Doudna and Emmanuelle Charpentier were the first to propose that CRISPR-Cas9 could be used for programmable editing of genomes.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 explicitly states that in 2012, Doudna and Emmanuelle Charpentier were the first to propose that CRISPR-Cas9 could be used for programmable editing of genomes."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "q": "What is word2vec and who created it?",
+      "seconds": 52.8,
+      "facts_required": [
+        "Mikolov",
+        "2013"
+      ],
+      "facts_found": [
+        "Mikolov",
+        "2013"
+      ],
+      "steps": 2,
+      "tools": [
+        "wikipedia_search",
+        "wikipedia_page"
+      ],
+      "stopped": "answered",
+      "sources": 1,
+      "opened_page": true,
+      "used_arxiv": false,
+      "needs_arxiv": false,
+      "findings": [
+        {
+          "text": "Word2Vec is a technique for obtaining vector representations of words as word embeddings in natural language processing.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 states that Word2Vec is a technique for obtaining vector representations of words as word embeddings in natural language processing."
+        },
+        {
+          "text": "Word2Vec was developed by Tomáš Mikolov, Kai Chen, Greg Corrado, Ilya Sutskever, and Jeff Dean at Google.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 states that Word2Vec was developed by Tomáš Mikolov, Kai Chen, Greg Corrado, Ilya Sutskever and Jeff Dean at Google."
+        },
+        {
+          "text": "The work was published in preprints and presented at ICLR in 2013.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 states it was published in preprints and presented at ICLR in 2013."
+        },
+        {
+          "text": "Word2Vec uses shallow, two-layer neural networks trained to reconstruct linguistic contexts of words, utilizing either continuous bag of words (CBOW) or continuously sliding skip-gram architectures.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 states these models are shallow, two-layer neural networks trained to reconstruct linguistic contexts of words, using either CBOW or continuously sliding skip-gram architectures."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "q": "What is the Large Hadron Collider, who operates it, and how big is it?",
+      "seconds": 15.4,
+      "facts_required": [
+        "CERN",
+        "27"
+      ],
+      "facts_found": [
+        "CERN",
+        "27"
+      ],
+      "steps": 2,
+      "tools": [
+        "wikipedia_search",
+        "wikipedia_page"
+      ],
+      "stopped": "answered",
+      "sources": 1,
+      "opened_page": true,
+      "used_arxiv": false,
+      "needs_arxiv": false,
+      "findings": [
+        {
+          "text": "The Large Hadron Collider (LHC) is the world's largest and highest-energy particle accelerator as of 2026.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 explicitly states that the Large Hadron Collider is the world's largest and highest-energy particle accelerator as of 2026."
+        },
+        {
+          "text": "It was built by the European Organization for Nuclear Research (CERN) between 1998 and 2008 in collaboration with over 10,000 scientists and hundreds of institutions across more than 100 countries.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 explicitly states it was built by CERN between 1998 and 2008, in collaboration with over 10,000 scientists, and hundreds of universities and laboratories across more than 100 countries."
+        },
+        {
+          "text": "The LHC lies in a tunnel approximately 27 kilometres (17 mi) in circumference and as deep as 175 metres (574 ft) beneath the France-Switzerland border near Geneva.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 explicitly states it lies in a tunnel approximately 27 kilometres in circumference and as deep as 175 metres beneath the France-Switzerland border near Geneva."
+        },
+        {
+          "text": "The collider features four crossing points where accelerated particles collide, with nine detectors positioned around these points to detect different phenomena.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 states the collider has four crossing points where particles collide and nine detectors, each designed to detect different phenomena, positioned around them."
+        },
+        {
+          "text": "The facility primarily collides proton beams, but it can also accelerate beams of heavy ions such as lead-lead and proton-lead collisions.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 states the LHC primarily collides proton beams, but can also accelerate beams of heavy ions, such as in lead-lead collisions and proton-lead collisions."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "q": "What does recent research say about low-rank adaptation (LoRA) for fine-tuning large language models?",
+      "seconds": 7.8,
+      "facts_required": [
+        "low-rank"
+      ],
+      "facts_found": [
+        "low-rank"
+      ],
+      "steps": 1,
+      "tools": [
+        "arxiv_search"
+      ],
+      "stopped": "answered",
+      "sources": 5,
+      "opened_page": false,
+      "used_arxiv": true,
+      "needs_arxiv": true,
+      "findings": [
+        {
+          "text": "LoRA freezes pre-trained model weights and injects trainable rank decomposition matrices into Transformer layers, reducing the number of trainable parameters for GPT-3 175B by 10,000 times and GPU memory requirements by 3 times while performing on-par or better than full fine-tuning.",
+          "citations": [
+            "S5"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S5 explicitly states that LoRA freezes pre-trained weights, injects trainable rank decomposition matrices into each Transformer layer, reduces trainable parameters for GPT-3 175B by 10,000 times, reduces GPU memory requirements by 3 times, and performs on-par or better than fine-tuning."
+        },
+        {
+          "text": "Despite its success, a performance gap remains between standard LoRA and full fine-tuned models when learning new tasks, which led to the proposed LoRATRF method that uses a task-aware filter to enhance task-relevant features and reduce parameters by 33.71% over SOTA low-rank methods.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 states that a significant performance gap remains between LoRA and full fine-tuning, proposes LoRATRF using a task-aware filter for enhancing task-relevant features, and reduces parameters by 33.71% in comparison with SOTA low-rank methods."
+        },
+        {
+          "text": "Federated sketching LoRA (FSLoRA) uses a sketching mechanism to allow resource-constrained clients to selectively update submatrices of global LoRA modules, adapting flexibly to heterogeneous client computational and communication constraints.",
+          "citations": [
+            "S2"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S2 states that federated sketching LoRA (FSLoRA) leverages a sketching mechanism allowing clients to selectively update submatrices of global LoRA modules, and flexibly adapts to client-specific communication and computational constraints."
+        },
+        {
+          "text": "Through the lens of linearization with an Euclidean distance inductive bias, fine-tuning dynamics become equivalent to learning with a positive-definite neural tangent kernel (NTK), revealing a strong correlation between the eigenvalue spectrum of the NTK and model adaptation performance.",
+          "citations": [
+            "S3"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S3 states that using an Euclidean distance inductive bias in parameter space, fine-tuning dynamics become equivalent to learning with the positive-definite neural tangent kernel (NTK), and when linearization is a good model, findings reveal a strong correlation between the eigenvalue spectrum of the NTK and the performance of model adaptation."
+        },
+        {
+          "text": "QR-LoRA uses QR decomposition with column pivoting to extract an orthonormal basis from pretrained weight matrices, allowing the model to match or exceed full fine-tuning and standard LoRA performance using as few as 601 parameters.",
+          "citations": [
+            "S4"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S4 states that QR-LoRA uses QR decomposition with column pivoting to extract an orthonormal basis from the pretrained weight matrix, matching or exceeding the performance of full fine-tuning and standard LoRA with as few as 601 parameters."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "q": "What methods do recent research papers propose for detecting hallucinations in large language models?",
+      "seconds": 15.3,
+      "facts_required": [
+        "hallucination"
+      ],
+      "facts_found": [
+        "hallucination"
+      ],
+      "steps": 1,
+      "tools": [
+        "arxiv_search"
+      ],
+      "stopped": "answered",
+      "sources": 5,
+      "opened_page": false,
+      "used_arxiv": true,
+      "needs_arxiv": true,
+      "findings": [
+        {
+          "text": "A hallucination detection method based on estimating the distances between the distributions of prompt token embeddings and language model response token embeddings was proposed for retrieval-augmented generation (RAG) systems.",
+          "citations": [
+            "S3"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S3 explicitly states that the authors introduce a hallucination detection method based on estimating the distances between the distributions of prompt token embeddings and language model response token embeddings for RAG settings."
+        },
+        {
+          "text": "An Adaptive Bayesian Estimation framework for Semantic Entropy with Guided Semantic Exploration dynamically adjusts sampling requirements based on observed uncertainty, using variance-based thresholds to terminate generation once sufficient certainty is achieved.",
+          "citations": [
+            "S4"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S4 explicitly states the proposed Adaptive Bayesian Estimation framework for Semantic Entropy with Guided Semantic Exploration dynamically adjusts sampling requirements based on observed uncertainty using variance-based thresholds to terminate generation once sufficient certainty is achieved."
+        },
+        {
+          "text": "OpenHalDet standardizes the evaluation pipeline for hallucination detection and supports heterogeneous detector families, including black-box methods using only generated outputs, gray-box methods relying on probability-based signals, and white-box methods exploiting internal model signals.",
+          "citations": [
+            "S1"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S1 explicitly states that OpenHalDet standardizes the evaluation pipeline and supports heterogeneous detector families including black-box methods using only generated outputs, gray-box methods relying on probability-based signals, and white-box methods exploiting internal model signals."
+        },
+        {
+          "text": "A zero-resource and black-box hallucination detection method based on self-contradiction was introduced to recognize hallucinations using automatically constructed model-specific hallucination datasets called AutoHall.",
+          "citations": [
+            "S5"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S5 explicitly states the introduction of a zero-resource and black-box hallucination detection method based on self-contradiction to recognize hallucination in automatically constructed model-specific hallucination datasets called AutoHall."
+        },
+        {
+          "text": "THaMES provides an end-to-end integrated framework for evaluating and mitigating hallucinations in LLMs across various tasks, applying optimal mitigation strategies such as In-Context Learning (ICL), Retrieval Augmented Generation (RAG), and Parameter-Efficient Fine-tuning (PEFT).",
+          "citations": [
+            "S2"
+          ],
+          "flags": [],
+          "verdict": "supported",
+          "reason": "Source S2 explicitly states that THaMES provides an end-to-end integrated framework for evaluating and mitigating hallucinations in LLMs across various tasks, applying mitigation strategies such as In-Context Learning (ICL), Retrieval Augmented Generation (RAG), and Parameter-Efficient Fine-tuning (PEFT)."
+        }
+      ]
+    }
+  ]
+}

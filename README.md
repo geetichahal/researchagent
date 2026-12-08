@@ -1,5 +1,7 @@
 # AI Research Assistant
 
+**🔗 Live demo:** _coming soon_
+
 An AI agent that researches a topic on its own: it decides which tools to use (Wikipedia search, Wikipedia articles, arXiv research papers, web pages), reads the results, decides what to look up next, and writes a structured report in which every claim cites a source it actually read.
 
 ## How it works
@@ -9,7 +11,7 @@ An AI agent that researches a topic on its own: it decides which tools to use (W
 3. **Cited report** – Gemini writes the report as JSON in a fixed schema (summary, findings with source IDs, open questions, limitations); every citation is then checked automatically
 4. **Safety** – a web-page reader that can't be pointed at private networks, and prompt-injection defences (retrieved text is treated as data, not instructions)
 5. **UI** – designed like a research publication rather than a chat app: a single search box, a live research log (timeline of the agent's steps), and the report as an article with serif typography, superscript citations, ⚠️ notes on flagged findings, and sources as margin notes
-6. **Evaluation** – questions with known answers, citation accuracy, and steps used
+6. **Evaluation** – 12 research questions: required facts, an LLM judge checking every finding against its cited sources, and agent behaviour
 
 ## The agent loop
 
@@ -54,6 +56,34 @@ Flagged findings are shown with a ⚠️ warning. Citations are renumbered `[1]`
 In a live run on *"How do vision transformers work, and how do they compare with CNNs?"*, all 6 findings passed, and spot checks confirmed the figures (93%, 99%) are in the cited paper. Changing one figure to 97%, or citing the right figure to the wrong source, was flagged.
 
 **Limits:** these are fast heuristics, not proof. A claim can reuse a source's words and numbers and still misstate it. A stronger, model-based check is part of the evaluation step.
+
+## Evaluation
+
+`eval/run_eval.py` runs the full pipeline (agent → report → citation checks) on 12 questions, then a separate Gemini call acts as a **judge** (`eval/judge.py`): for every finding it reads the claim and the text of the sources it cites, and answers *supported*, *partial* or *not supported*.
+
+- 10 factual questions with known key facts (e.g. *"What is the Turing test and when was it proposed?"* must mention **1950** and **Turing**). Every fact was first checked to appear in what the agent can actually read.
+- 2 questions about recent research, where arXiv papers are expected.
+
+| Metric | Result |
+|---|---|
+| Required facts found in the report | **100%** (12/12 questions) |
+| Findings fully supported by their cited sources (judge, 54 findings) | **100%** |
+| Used arXiv when the question asked about research | 2/2 |
+| Opened at least one full article or page | 10/12 (the other 2 were the arXiv questions, answered from abstracts) |
+| Average steps / sources per question | 2.3 / 2.6 |
+| Hit the step limit | 0 |
+
+Full results: [`eval/results.md`](eval/results.md) · Reproduce: `python -m eval.run_eval`
+
+**What building the evaluation caught (all fixed):**
+- **Wikipedia rate-limited the tools** (HTTP 429) after about 11 quick requests. Requests to the same API are now spaced out and retried with a wait.
+- **arXiv returned nothing for "attention is all you need"**, because requiring every word also required "is" and "you", which arXiv doesn't index. Common words are now dropped.
+- **A bug in the judge:** the first run scored 96.4% supported, with 2 "unsupported" findings about the Transformer paper's authors and date. Both claims were correct: arXiv authors and dates are stored in a separate metadata field, which the report writer saw but the judge prompt left out. With the fix and a regression test, the full re-run scored 100%.
+
+**Limitations:**
+- The judge is the same model family as the writer, so it may share blind spots; it is a stronger check than the heuristics, not ground truth. Since it found no unsupported findings in the final run, this run can't measure how well the fast heuristic checks catch real errors.
+- The tools return only the first ~6,000 characters of an article. Facts further down (e.g. the 1986 backpropagation paper in its Wikipedia article) are invisible to the agent; questions were chosen so their answers fall within that limit.
+- 12 questions on well-known topics is a small, easy test set. Agent behaviour also varies between runs (question 1 used 1 step in one run and 3 in another).
 
 ## Safety
 
@@ -141,3 +171,16 @@ pytest
 pytest -m network
 pytest -m llm
 ```
+
+## Deploy (Streamlit Community Cloud)
+
+1. Sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub → **Create app** → **Deploy a public app from GitHub**
+2. Repository: this repo · Branch: `main` · Main file: `app.py`
+3. **Advanced settings** → Python 3.12 → Secrets:
+   ```toml
+   GEMINI_API_KEY = "your-key-here"
+   ```
+4. Deploy
+
+The public demo runs on a shared free-tier API key, so it allows 8 research questions per session.
+

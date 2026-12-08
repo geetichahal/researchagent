@@ -1,0 +1,17 @@
+{
+  "note": "facts: strings that a correct report must contain (case-insensitive). Each fact was checked to appear in the first ~6,000 characters of the relevant Wikipedia article, i.e. in what the agent can actually read. needs_arxiv: the question asks about research papers, so arXiv sources are expected.",
+  "questions": [
+    {"id": 1, "q": "Who proposed the Transformer architecture, in which paper, and when?", "facts": ["2017", "Attention Is All You Need"]},
+    {"id": 2, "q": "What is AlphaFold, who developed it, and how was it evaluated?", "facts": ["DeepMind", "CASP"]},
+    {"id": 3, "q": "Who created the BERT language model and when was it introduced?", "facts": ["Google", "2018"]},
+    {"id": 4, "q": "What was AlexNet and why was it important for deep learning?", "facts": ["2012", "ImageNet"]},
+    {"id": 5, "q": "How large is GPT-3 in terms of parameters?", "facts": ["175 billion"]},
+    {"id": 6, "q": "What is the Turing test and when was it proposed?", "facts": ["1950", "Turing"]},
+    {"id": 7, "q": "What are residual neural networks (ResNets) and when were they introduced?", "facts": ["2015"]},
+    {"id": 8, "q": "Who received the Nobel Prize for developing CRISPR gene editing, and in what year?", "facts": ["Doudna", "Charpentier", "2020"]},
+    {"id": 9, "q": "What is word2vec and who created it?", "facts": ["Mikolov", "2013"]},
+    {"id": 10, "q": "What is the Large Hadron Collider, who operates it, and how big is it?", "facts": ["CERN", "27"]},
+    {"id": 11, "q": "What does recent research say about low-rank adaptation (LoRA) for fine-tuning large language models?", "facts": ["low-rank"], "needs_arxiv": true},
+    {"id": 12, "q": "What methods do recent research papers propose for detecting hallucinations in large language models?", "facts": ["hallucination"], "needs_arxiv": true}
+  ]
+}
