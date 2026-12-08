@@ -117,6 +117,17 @@ def parse_arxiv(xml_text: str) -> list[Source]:
     return papers
 
 
+def build_arxiv_query(query: str) -> str:
+    """Require EVERY word: 'all:a all:b' would match papers with ANY of the words.
+
+    "retrieval augmented generation" -> "all:retrieval AND all:augmented AND all:generation"
+    """
+    words = re.findall(r"[A-Za-z0-9]+", query)
+    if not words:
+        raise ToolError("The arXiv search needs at least one word.")
+    return " AND ".join(f"all:{w}" for w in words[:8])
+
+
 def arxiv_search(query: str, limit: int = 5) -> list[Source]:
     """Search arXiv for research papers. Returns titles, authors, dates and abstracts."""
     global _last_arxiv_call
@@ -124,7 +135,8 @@ def arxiv_search(query: str, limit: int = 5) -> list[Source]:
     if wait > 0:
         time.sleep(wait)
     _last_arxiv_call = time.monotonic()
-    response = _get(ARXIV_API, {"search_query": f"all:{query}", "max_results": limit, "sortBy": "relevance"})
+    response = _get(ARXIV_API, {"search_query": build_arxiv_query(query), "max_results": limit,
+                                "sortBy": "relevance"})
     return parse_arxiv(response.text)
 
 

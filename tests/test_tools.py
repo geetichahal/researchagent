@@ -108,3 +108,11 @@ def test_live_arxiv_and_rate_limit():
     second = tools.arxiv_search("retrieval augmented generation", limit=2)
     assert first and second and all(p.url.startswith("https://arxiv.org/") for p in first + second)
     assert time.monotonic() - start >= tools.ARXIV_MIN_INTERVAL  # second call waited
+
+
+def test_arxiv_query_requires_every_word():
+    from src.tools import build_arxiv_query
+    assert build_arxiv_query("retrieval augmented generation") == "all:retrieval AND all:augmented AND all:generation"
+    assert build_arxiv_query("retrieval-augmented (RAG)!") == "all:retrieval AND all:augmented AND all:RAG"
+    with pytest.raises(ToolError):
+        build_arxiv_query("???")
